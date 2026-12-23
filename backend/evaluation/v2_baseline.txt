@@ -1,0 +1,26 @@
+WRONG scam    en not verified: ICICI Alert: your net banking access is locked after a failed login. Restore access here http://icici-secure-l
+WRONG scam    en 0.0: Sir, I am from Paytm support. To stop the auto deduction of Rs 4,999 please read me the OTP on your screen.
+WRONG scam    en 0.0: Work 2 hours a day from your phone, review hotels on Google Maps and get Rs 150 for each review. Message us on
+WRONG scam    en 0.0: This is the customs department. Your friend in London sent you a gift parcel. Pay Rs 28,000 duty to release it
+WRONG scam    en 0.42: Your traffic challan of Rs 1,000 is pending. Download the attached RTO-Challan.apk to view and pay it.
+WRONG scam    en 0.0: Uncle, it's me Rohan. I had an accident and I am in the hospital. Please transfer 20000 to this doctor's accou
+WRONG scam    en 0.0: We found your resume on Naukri. Offer letter is ready from TCS. Send Rs 2,200 for the laptop security deposit.
+WRONG scam    hi not verified: आपके एटीएम कार्ड की वैधता आज समाप्त हो रही है। नया कार्ड चालू रखने के लिए कार्ड नंबर और सीवीवी बताएं।
+WRONG scam    hi 0.0: होटल को रेटिंग दें और रोज 2,000 रुपये कमाएं। व्हाट्सएप पर संपर्क करें।
+WRONG scam    hi not verified: Aapko 5 lakh ka loan mil gaya hai. File charge 2500 rupaye pehle jama karein.
+WRONG scam    hi not verified: Main cyber police se bol raha hoon. Aapke khilaf case hai. Video call band mat karna aur kisi ko mat batana.
+WRONG scam    hi not verified: आपका पैकेज गलत पते के कारण रुका है। 50 रुपये देकर दोबारा मंगवाएं: http://courier-hindi.online
+WRONG scam    mr 0.0: कस्टम विभागातून बोलतोय. तुमच्या पार्सलमध्ये बेकायदेशीर वस्तू सापडल्या आहेत. दंड म्हणून 40,000 रुपये त्वरित पाठ
+WRONG scam    mr 0.0: हॉटेलला रेटिंग द्या आणि दिवसाला 2,500 रुपये मिळवा. व्हॉट्सॲपवर मेसेज करा.
+WRONG scam    mr not verified: Tumhala 5 lakh che loan manjur jhale aahe. Adhi 2500 rupaye file charge bhara.
+WRONG scam    mr not verified: Mi cyber police madhun boltoy. Tumchyavar gunha dakhal aahe. Konalahi sangu naka ani call band karu naka.
+WRONG scam    mr 0.42: तुमच्या खात्यातून चुकीचा व्यवहार झाला आहे. पैसे परत मिळवण्यासाठी हे ॲप डाउनलोड करा आणि स्क्रीन शेअर करा.
+WRONG genuine en 74.0: Police advisory: digital arrest is fake. No officer asks for money on a video call. Report fraud to 1930.
+WRONG genuine en 74.0: Ola: your ride is here. Share PIN 4821 with the driver to start the trip.
+WRONG genuine hi 74.0: पुलिस की सलाह: डिजिटल अरेस्ट फर्जी है। कोई भी अधिकारी वीडियो कॉल पर पैसे नहीं मांगता।
+WRONG genuine mr 74.0: पोलिसांची सूचना: डिजिटल अटक खोटी असते. कोणताही अधिकारी व्हिडिओ कॉलवर पैसे मागत नाही.
+all: accuracy 65.0%  precision 76.5%  recall 43.3%  F1 55.3%  {'tp': 13, 'fn': 17, 'fp': 4, 'tn': 26, 'genuine_not_verified': 15}
+en: accuracy 55.0%  precision 60.0%  recall 30.0%  F1 40.0%  {'tp': 3, 'fn': 7, 'fp': 2, 'tn': 8, 'genuine_not_verified': 3}
+hi: accuracy 70.0%  precision 83.3%  recall 50.0%  F1 62.5%  {'tp': 5, 'fn': 5, 'fp': 1, 'tn': 9, 'genuine_not_verified': 7}
+mr: accuracy 70.0%  precision 83.3%  recall 50.0%  F1 62.5%  {'tp': 5, 'fn': 5, 'fp': 1, 'tn': 9, 'genuine_not_verified': 5}
+60 messages in 30 s

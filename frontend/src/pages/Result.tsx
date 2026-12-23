@@ -145,10 +145,10 @@ export default function Result() {
                         </Section>
                     )}
 
-                    {!!scam?.signs?.length && (
+                    {!!(scam?.signs?.length || scam?.llm_reason) && (
                         <Section title={level === 'low' ? TITLES[lang].noticed : TITLES[lang].why}>
                             <ul className="space-y-5">
-                                {scam.signs.map(s => <li key={s.id}><span className="font-semibold">{s.label}</span><q className="mt-1 block text-muted">{s.quote}</q></li>)}
+                                {scam.signs?.map(s => <li key={s.id}><span className="font-semibold">{s.label}</span><q className="mt-1 block text-muted">{s.quote}</q></li>)}
                             </ul>
                             {scam.llm_reason && <p className="mt-5"><b className="font-semibold">AI review:</b> {scam.llm_reason}</p>}
                         </Section>

@@ -1,0 +1,69 @@
+{
+  "training_messages": 4956,
+  "threshold": 0.739,
+  "validation_real": {
+    "messages": 400,
+    "accuracy": 0.875,
+    "precision": 0.9412,
+    "recall": 0.8,
+    "f1": 0.8649,
+    "false_alarm_rate": 0.05,
+    "roc_auc": 0.9663,
+    "scams_caught": 160,
+    "scams_missed": 40,
+    "false_alarms": 10,
+    "correctly_passed": 190
+  },
+  "test_real": {
+    "messages": 1000,
+    "accuracy": 0.863,
+    "precision": 0.9666,
+    "recall": 0.752,
+    "f1": 0.8459,
+    "false_alarm_rate": 0.026,
+    "roc_auc": 0.9688,
+    "scams_caught": 376,
+    "scams_missed": 124,
+    "false_alarms": 13,
+    "correctly_passed": 487
+  },
+  "test_synthetic_indian": {
+    "messages": 230,
+    "accuracy": 0.9478,
+    "precision": 0.9298,
+    "recall": 0.9636,
+    "f1": 0.9464,
+    "false_alarm_rate": 0.0667,
+    "roc_auc": 0.9718,
+    "scams_caught": 106,
+    "scams_missed": 4,
+    "false_alarms": 8,
+    "correctly_passed": 112
+  },
+  "test_real_rules_only": {
+    "messages": 1000,
+    "accuracy": 0.615,
+    "precision": 0.9528,
+    "recall": 0.242,
+    "f1": 0.386,
+    "false_alarm_rate": 0.012,
+    "roc_auc": 0.6528,
+    "scams_caught": 121,
+    "scams_missed": 379,
+    "false_alarms": 6,
+    "correctly_passed": 494
+  },
+  "test_real_rules_and_model": {
+    "messages": 1000,
+    "accuracy": 0.805,
+    "precision": 0.9692,
+    "recall": 0.63,
+    "f1": 0.7636,
+    "false_alarm_rate": 0.02,
+    "roc_auc": 0.8209,
+    "scams_caught": 315,
+    "scams_missed": 185,
+    "false_alarms": 10,
+    "correctly_passed": 490
+  }
+}

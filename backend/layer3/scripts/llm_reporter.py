@@ -50,7 +50,9 @@ def generate_threat_report(
     inconclusive = result.get("classification") == INCONCLUSIVE
     fallback = json.dumps(fallback_report(result, link_qr_analysis))
     api_key = os.getenv("GROQ_API_KEY")
-    if not api_key:
+    # Off unless GROQ_REPORT=true: it would double the requests per check, and it sends the
+    # message without masking. The optional scam opinion (Layer 2) does not need it.
+    if not api_key or os.getenv("GROQ_REPORT", "").lower() != "true":
         return fallback
         
     client = Groq(api_key=api_key)
@@ -158,7 +160,7 @@ def generate_threat_report(
     
     try:
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model=os.getenv("GROQ_REPORT_MODEL") or "openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": "You are a cyber security analysis system that outputs strictly in valid JSON."},
                 {"role": "user", "content": prompt}

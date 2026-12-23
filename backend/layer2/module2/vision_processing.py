@@ -1,9 +1,16 @@
 from __future__ import annotations
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+
 import cv2
 import pytesseract
 from PIL import Image
 import re
 import numpy as np
+
+from layer2.module3.qr_decoder import fix_mixed_script, ocr_languages
+
+OCR_WORKERS = 4
 
 class VisionProcessor:
     def __init__(self):
@@ -25,48 +32,23 @@ class VisionProcessor:
             
         frame_interval = max(1, int(fps * sample_rate_sec))
         
+        pending = deque()  # frames being read, in order; kept short so long videos stay out of memory
         ocr_texts = []
         frame_count = 0
-        
-        while cap.isOpened():
-            ret, frame = cap.read()
-            if not ret:
-                break
-                
-            if frame_count % frame_interval == 0:
-                # 1. Image Preprocessing for OCR
-                # Convert full frame to grayscale
-                gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-                
-                # Apply Gaussian Blur to remove compression artifacts
-                blur = cv2.GaussianBlur(gray, (5,5), 0)
-                
-                # Apply Otsu's thresholding to binarize the image (black text on white background or vice versa)
-                _, thresh = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-                
-                # Convert thresholded image to PIL for Tesseract
-                pil_img = Image.fromarray(thresh)
-                
-                # Use PSM 3 (Fully automatic page segmentation) to reduce random noise from background pixels
-                custom_config = r'--psm 3'
-                text = pytesseract.image_to_string(pil_img, config=custom_config).strip()
-                
-                if text:
-                    for line in text.split('\n'):
-                        # Clean up random Tesseract noise (keep alphanumeric and basic punctuation)
-                        cleaned = re.sub(r'[^a-zA-Z0-9\s.,!?]', '', line)
-                        cleaned = re.sub(r'\s+', ' ', cleaned).strip()
-                        
-                        # Heuristic: Drop gibberish lines (must have at least 2 words, and enough long words)
-                        words = cleaned.split()
-                        if len(words) >= 2:
-                            long_words = [w for w in words if len(w) > 3]
-                            # If at least 40% of the words are > 3 chars, keep it
-                            if (len(long_words) / len(words)) >= 0.4:
-                                ocr_texts.append(cleaned)
-                    
-            frame_count += 1
-            
+
+        with ThreadPoolExecutor(OCR_WORKERS) as pool:
+            while cap.isOpened():
+                ret, frame = cap.read()
+                if not ret:
+                    break
+                if frame_count % frame_interval == 0:
+                    pending.append(pool.submit(self._read_frame, frame))
+                    if len(pending) > 2 * OCR_WORKERS:
+                        ocr_texts.extend(pending.popleft().result())
+                frame_count += 1
+            for job in pending:
+                ocr_texts.extend(job.result())
+
         cap.release()
         
         # Deduplicate and join OCR text while preserving chronological order
@@ -76,3 +58,25 @@ class VisionProcessor:
         return {
             "ocr_text": full_ocr_text
         }
+
+    @staticmethod
+    def _read_frame(frame) -> list[str]:
+        """Readable lines of text in one frame."""
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        # Blur removes compression artifacts; Otsu gives Tesseract clear black and white
+        blur = cv2.GaussianBlur(gray, (5,5), 0)
+        _, thresh = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+        # PSM 3 (fully automatic page segmentation) reduces random noise from background pixels
+        text = pytesseract.image_to_string(Image.fromarray(thresh), lang=ocr_languages(), config='--psm 3')
+
+        lines = []
+        for line in text.split('\n'):
+            # Clean up random Tesseract noise (keep letters, Hindi/Marathi script, links and basic punctuation)
+            cleaned = re.sub(r'[^a-zA-Z0-9\u0900-\u097F\s.,!?:/@%&=_₹-]', '', fix_mixed_script(line))
+            words = cleaned.split()
+            # Drop gibberish: at least 2 words (or a link), and 40% of them long enough
+            if len(words) >= 2 or '://' in cleaned:
+                long_words = [w for w in words if len(w) > (2 if '\u0900' <= w[0] <= '\u097F' else 3)]
+                if len(long_words) / len(words) >= 0.4:
+                    lines.append(" ".join(words))
+        return lines

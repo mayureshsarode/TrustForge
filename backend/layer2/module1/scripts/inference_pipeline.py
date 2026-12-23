@@ -112,6 +112,7 @@ except ImportError:
     from url_analyzer import analyze_urls                    # type: ignore[no-redef]
 from layer2.rlim.language import detect_scripts              # url_analyzer puts backend/ on sys.path
 from layer2.shared.message_language import MessageInterpreter, get_interpreter
+from layer2.shared.message_model import add_model_opinion
 from layer2.shared.scam_detector import describe, detect_scam
 from layer2.shared.scam_llm import llm_opinion, merge_opinion
 
@@ -611,7 +612,7 @@ class TextThreatAnalyzer:
             loop = asyncio.get_event_loop()
             wording = language.text if language.translated else text
             finbert_future = loop.run_in_executor(self._executor, self._run_finbert, clean_text) if scorable else None
-            opinion_future = loop.run_in_executor(self._executor, llm_opinion, wording) if scorable else None
+            opinion_future = loop.run_in_executor(self._executor, llm_opinion, wording)
 
             url_result: dict = analyze_urls(text)        # original text (pre-normalisation)
 
@@ -620,8 +621,8 @@ class TextThreatAnalyzer:
                 output["url_analysis"] = url_result
                 output["model_confidence"] = None
                 output["final_text_score"] = 0.95 if url_result["is_url_threat"] else None
-                scam = merge_opinion(detect_scam(text, regional=True), None)
-                if scam["types"]:   # clear danger signs count even without a translation
+                scam = merge_opinion(detect_scam(text, regional=True), await opinion_future)
+                if scam["types"]:   # clear danger signs, or the optional AI opinion, count even without a translation
                     output["model_confidence"] = scam["score"]
                     output["final_text_score"] = max(output["final_text_score"] or 0.0, scam["score"])
                 else:
@@ -633,11 +634,15 @@ class TextThreatAnalyzer:
                 return output
 
             text_score, raw_label = await finbert_future
-            scam = merge_opinion(detect_scam(wording, regional=not language.resolved), await opinion_future)
+            scam = detect_scam(wording, regional=not language.resolved)
+            if language.translated:   # a translation can lose a sign that is clear in the original
+                scam = max(scam, detect_scam(text, regional=True), key=lambda found: found["score"])
+            scam = add_model_opinion(merge_opinion(scam, await opinion_future), wording,
+                                     original=text if language.translated else "")
             if raw_label == "NO_MODEL":
                 text_score = scam["score"]
             else:
-                scam["checked_by"].append("model")
+                scam["checked_by"].append("finbert")
                 text_score = max(text_score, scam["score"])
             output["scam_analysis"] = scam
             if scam["checked_by"] == ["rules"]:

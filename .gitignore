@@ -41,3 +41,6 @@ backend/layer2/module1/models/finbert_baseline/
 *.key
 node_modules/
 dist/
+
+# Public message datasets, see backend/evaluation/README.md
+backend/evaluation/data/

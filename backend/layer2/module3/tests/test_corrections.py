@@ -534,3 +534,23 @@ def test_declared_image_type_must_match_content(name, mime, ok):
     else:
         assert response.status_code == 415
         assert response.json()["detail"]["code"] == "image_type_mismatch"
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Update at http://sbi-\nkyc-update.xyz or call", "Update at http://sbi-kyc-update.xyz or call"),
+    ("Open https://sbikyc\nupdate.xyz now", "Open https://sbikycupdate.xyz now"),
+    ("Open https://a.example/\npay?id=5 now", "Open https://a.example/pay?id=5 now"),
+    ("Visit https://sbi.co.in\nCall us today", "Visit https://sbi.co.in Call us today"),
+    ("Visit https://sbi.co.in/\nThank you.", "Visit https://sbi.co.in/ Thank you."),
+    ("Visit https://sbi.co.in.\nThank you", "Visit https://sbi.co.in. Thank you"),
+])
+def test_links_wrapped_in_a_screenshot_are_rejoined(text, expected):
+    from layer2.module3.qr_decoder import join_ocr_lines
+    assert join_ocr_lines(text) == expected
+
+
+def test_mixed_script_ocr_mistakes_are_undone():
+    from layer2.module3.qr_decoder import fix_mixed_script
+    assert "तुमचा OTP सांगा" in fix_mixed_script("तुमचे खाते आज बंद होईल. लगेच तुमचा 017 सांगा.")
+    assert fix_mixed_script("Read the OTP aloud क्क") == "Read the OTP aloud "
+    assert fix_mixed_script("Pay Rs 017 today") == "Pay Rs 017 today"

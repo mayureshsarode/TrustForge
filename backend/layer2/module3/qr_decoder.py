@@ -10,6 +10,8 @@ Plus optional Tesseract OCR on the surrounding screenshot for claim-vs-payload c
 
 from __future__ import annotations
 
+import functools
+import re
 import io
 import logging
 import math
@@ -392,6 +394,40 @@ def decode_qr_from_bytes(image_bytes: bytes) -> list[DecodedQr]:
     return list(unique.values())
 
 
+_DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+_LINK_AT_LINE_END = re.compile(r"(https?://([^\s/]*)\S*)[ \t]*\r?\n[ \t]*(\S+)", re.I)
+
+
+def fix_mixed_script(text: str) -> str:
+    """Undo two mistakes of the Hindi/Marathi reader: "OTP" read as "017", and stray marks in English text."""
+    if len(_DEVANAGARI.findall(text)) < 8:
+        return _DEVANAGARI.sub("", text)
+    return re.sub(r"(?<![\w,.])[0O][1TI][7P](?![\w,.])", "OTP", text)
+
+
+def join_ocr_lines(text: str) -> str:
+    """One line of text, with links that a screenshot wrapped over two lines put back together."""
+    def rejoin(match: re.Match) -> str:
+        link, host, following = match.groups()
+        unfinished = "." not in host.rstrip(".") or link[-1] in "/."
+        if link[-1] in "-_=&%?" or (unfinished and re.search(r"[./=?_\-]\w", following)):
+            return link + following
+        return f"{link} {following}"
+
+    return " ".join(_LINK_AT_LINE_END.sub(rejoin, fix_mixed_script(text)).split())
+
+
+@functools.lru_cache(maxsize=1)
+def ocr_languages() -> str:
+    """English plus Hindi and Marathi when their Tesseract data is installed."""
+    try:
+        listed = subprocess.run(["tesseract", "--list-langs"], capture_output=True, timeout=5, check=False)
+        installed = listed.stdout.decode("utf-8", errors="replace").split()
+    except Exception:
+        installed = []
+    return "+".join(["eng"] + [lang for lang in ("hin", "mar") if lang in installed])
+
+
 def run_ocr(img: np.ndarray, timeout: float = 8.0) -> tuple[str, str]:
     """
     OCR the text around the QR. Returns (text, status) where status "unavailable"
@@ -402,7 +438,7 @@ def run_ocr(img: np.ndarray, timeout: float = 8.0) -> tuple[str, str]:
 
     if _HAS_PYTESSERACT and pytesseract is not None:
         try:
-            return " ".join(pytesseract.image_to_string(binary, timeout=timeout).split()), "completed"
+            return join_ocr_lines(pytesseract.image_to_string(binary, lang=ocr_languages(), timeout=timeout)), "completed"
         except Exception as exc:
             log.debug("pytesseract OCR unavailable or failed: %s", exc)
 
@@ -410,11 +446,11 @@ def run_ocr(img: np.ndarray, timeout: float = 8.0) -> tuple[str, str]:
     try:
         ok, png = cv2.imencode(".png", binary)
         proc = subprocess.run(
-            ["tesseract", "stdin", "stdout", "--psm", "6"],
+            ["tesseract", "stdin", "stdout", "-l", ocr_languages(), "--psm", "6"],
             input=png.tobytes() if ok else b"", capture_output=True, timeout=timeout, check=False,
         )
         if proc.returncode == 0:
-            return " ".join(proc.stdout.decode("utf-8", errors="replace").split()), "completed"
+            return join_ocr_lines(proc.stdout.decode("utf-8", errors="replace")), "completed"
     except FileNotFoundError:
         log.debug("Tesseract binary not installed; skipping screenshot OCR.")
     except Exception as exc:

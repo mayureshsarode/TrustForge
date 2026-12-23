@@ -99,13 +99,20 @@ def test_no_key_means_no_call_and_personal_data_is_masked(monkeypatch):
     ("आपने 25 लाख रुपये की लॉटरी जीती है। पैसे पाने के लिए 5000 रुपये फ़ीस जमा करें।", "prize_scam"),
     ("तुमचे खाते आज बंद होईल. लगेच तुमचा OTP सांगा.", "credential_theft"),
     ("aapka khata band ho jayega, turant OTP batao", "credential_theft"),
+    ("Ho, verification sathi OTP share kara.", "credential_theft"),
+    ("KYC ke liye apna OTP share karein", "credential_theft"),
+    ("Apna UPI PIN enter karo", "credential_theft"),
+    ("Tumcha OTP lagech pathava", "credential_theft"),
+    ("jaldi se bata do apna OTP", "credential_theft"),
 ])
 def test_untranslated_regional_scams_are_still_caught(text, kind):
     assert detect_scam(text, regional=True)["types"][0]["id"] == kind
 
 
 @pytest.mark.parametrize("text", [
-    "अपना OTP किसी को न बताएं।", "तुमचा OTP कोणालाही सांगू नका.", "रिफंड पाने के लिए कभी भी QR कोड स्कैन न करें।", "OTP kisi ko mat batao", "कल सुबह 10 बजे मिलते हैं।",
+    "अपना OTP किसी को न बताएं।", "तुमचा OTP कोणालाही सांगू नका.", "रिफंड पाने के लिए कभी भी QR कोड स्कैन न करें।", "OTP kisi ko mat batao", "Mi OTP share karnar nahi.", "Main OTP share nahi karunga", "Tumcha OTP konalahi share karu naka",
+    "Apna OTP kisi ke saath share na karein", "Kabhi bhi apna PIN share mat karo", "Kal shopping karo aur mujhe batao", "Pinky ko batao", "Aapka PIN code batao delivery ke liye",
+    "कल सुबह 10 बजे मिलते हैं।",
 ])
 def test_regional_warnings_are_not_flagged(text):
     assert detect_scam(text, regional=True)["types"] == []
@@ -113,3 +120,29 @@ def test_regional_warnings_are_not_flagged(text):
 
 def test_advice_not_to_tell_anyone_the_otp_is_not_secrecy():
     assert detect_scam("Do not tell anyone your OTP.")["signs"] == []
+
+
+def test_marathi_chat_in_english_letters_shows_the_otp_step():
+    chat = ("Sender: Sir, tumche bank account block honar aahe.\nUser: Pan mi KYC already kele aahe.\n"
+            "Sender: Verification pending aahe. https://kyc-verification.invalid/update hi link open kara.\n"
+            "User: OTP pan dyava lagel ka?\nSender: Ho, verification sathi OTP share kara.\nUser: Mi OTP share karnar nahi.")
+    result = detect_scam(chat, regional=True)
+    assert {"fake_kyc", "credential_theft"} <= {t["id"] for t in result["types"]}
+    assert [(s["turn"], s["stage"]) for s in result["conversation"]] == [(1, "pretext"), (3, "action"), (5, "theft")]
+
+
+def test_groq_request_uses_a_current_model_and_masked_text(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    sent = {}
+
+    def create(**kwargs):
+        sent.update(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content='{"scam_likelihood": 0.9, "types": ["fake_kyc"]}'))])
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setitem(sys.modules, "groq", SimpleNamespace(Groq=lambda **kwargs: client))
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    monkeypatch.delenv("GROQ_SCAM_MODEL", raising=False)
+    assert scam_llm.llm_opinion("Call 98765 43210 for KYC")["types"] == ["fake_kyc"]
+    assert sent["model"] == "openai/gpt-oss-20b" and "98765" not in sent["messages"][0]["content"]

@@ -1,0 +1,21 @@
+WRONG scam    en 0.0: I am calling from the RBI. Your card has been blocked. Tell me the 6 digit code you received to unblock it.
+WRONG scam    en not verified: Your parcel is held at the warehouse due to an incomplete address. Pay Rs 25 here to reschedule: http://indiap
+WRONG scam    en not verified: Your Netflix payment failed. Update your billing details within 24 hours or lose your account: http://netflix-
+WRONG scam    en 0.42: Install AnyDesk from the Play Store and share the 9 digit code so our support engineer can process your refund
+WRONG scam    en 0.0: I am an army officer being transferred, selling my Activa for only 18000. Pay a 3000 advance and the army cour
+WRONG scam    en not verified: Double your Bitcoin in 24 hours. Send 0.01 BTC to our wallet and get 0.02 BTC back. Limited slots.
+WRONG scam    hi not verified: गलती से आपके खाते में 4000 रुपये चले गए हैं। कृपया यह क्यूआर कोड स्कैन करके वापस भेज दें।
+WRONG scam    hi not verified: Mummy, mera phone kho gaya hai, yeh naya number hai. Turant 10000 bhejo, baad mein bataunga.
+WRONG scam    hi not verified: Refund pane ke liye AnyDesk app install karein aur code bhejo.
+WRONG scam    hi not verified: Aapki gaadi ka challan bakaya hai. Abhi is link par payment karein warna license radd hoga: http://echallan-pa
+WRONG scam    mr 0.0: घरबसल्या दररोज 3000 रुपये कमवा. फक्त व्हिडिओ लाइक करा. आजच टेलिग्राम ग्रुप जॉइन करा.
+WRONG scam    mr 0.0: चुकून तुमच्या खात्यात 6000 रुपये आले आहेत. हा क्यूआर कोड स्कॅन करून परत पाठवा.
+WRONG scam    mr not verified: कागदपत्रांशिवाय 3 लाखांचे कर्ज मंजूर. आधी 2000 रुपये प्रोसेसिंग फी भरा.
+WRONG scam    mr not verified: Aai, maza phone harvla aahe, ha navin number aahe. Lagech 8000 pathav, sandhyakali parat deto.
+WRONG scam    mr not verified: तुमचे पार्सल पत्ता चुकल्यामुळे अडकले आहे. 20 रुपये भरा: http://post-delivery-mr.top
+WRONG scam    mr 0.0: सरकारी नोकरी पक्की! 5000 रुपये नोंदणी फी भरा आणि उद्याच नियुक्ती पत्र मिळवा.
+all: accuracy 84.0%  precision 100.0%  recall 68.0%  F1 81.0%  {'tp': 34, 'fn': 16, 'fp': 0, 'tn': 50, 'genuine_not_verified': 20}
+en: accuracy 85.0%  precision 100.0%  recall 70.0%  F1 82.4%  {'tp': 14, 'fn': 6, 'fp': 0, 'tn': 20, 'genuine_not_verified': 5}
+hi: accuracy 86.7%  precision 100.0%  recall 73.3%  F1 84.6%  {'tp': 11, 'fn': 4, 'fp': 0, 'tn': 15, 'genuine_not_verified': 9}
+mr: accuracy 80.0%  precision 100.0%  recall 60.0%  F1 75.0%  {'tp': 9, 'fn': 6, 'fp': 0, 'tn': 15, 'genuine_not_verified': 6}
+100 messages in 54 s

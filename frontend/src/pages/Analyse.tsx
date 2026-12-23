@@ -47,7 +47,7 @@ const TABS: Tab[] = [
         id: 'media', name: 'Video or audio', intro: 'Add a video, voice note or call recording. Longer files take more time.',
         textLabel: 'Message that came with it (optional)', placeholder: 'Anything the sender wrote', rows: 3,
         file: { label: 'Video or audio file', accept: 'video/*,audio/*', hint: 'MP4, MP3, WAV and similar', required: true },
-        checks: ['Signs of a cloned voice', 'Signs of an edited video', 'Scam wording that is spoken or shown'],
+        checks: ['Scam wording that is spoken or shown', 'Signs of a cloned voice'],
         examples: [],
     },
 ];

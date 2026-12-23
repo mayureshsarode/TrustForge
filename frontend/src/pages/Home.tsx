@@ -6,7 +6,7 @@ const CHECKS = [
     { tab: 'message', title: 'Message or link', text: 'SMS, WhatsApp, email or a web address. Finds fake KYC, investment, job, prize and other common scams.' },
     { tab: 'qr', title: 'QR or payment', text: 'See where a QR really sends your money, and whether that matches what you were told.' },
     { tab: 'conversation', title: 'Conversation', text: 'Paste a chat or call transcript to see how the other person is leading you, step by step.' },
-    { tab: 'media', title: 'Video or audio', text: 'Checks for signs of a cloned voice or edited video, and reads any scam text inside it.' },
+    { tab: 'media', title: 'Video or audio', text: 'Finds scam wording that is spoken or shown, and checks for signs of a cloned voice.' },
 ];
 
 export default function Home() {

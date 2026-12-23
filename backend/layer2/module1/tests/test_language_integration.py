@@ -7,6 +7,7 @@ import asyncio
 import pytest
 
 from layer2.module1.scripts.inference_pipeline import TextThreatAnalyzer, normalise_text
+from layer2.shared import message_model
 from layer2.shared.message_language import Interpretation, MessageView
 
 
@@ -51,7 +52,8 @@ def test_unresolved_latin_text_keeps_its_score_but_is_degraded(monkeypatch):
     assert seen and (result["analysis_status"], result["final_text_score"]) == ("degraded", 0.3)
 
 
-def test_without_a_trained_model_the_rules_score_the_wording():
+def test_without_a_trained_model_the_rules_score_the_wording(monkeypatch):
+    monkeypatch.setattr(message_model, "_load", lambda: None)
     text = "Share your OTP now or your account will be blocked"
     analyzer = TextThreatAnalyzer(device="cpu", interpreter=Fixed(Interpretation("bypassed", text)))
     assert analyzer._classifier is None and analyzer._model_used == "scam_rules"  # no public sentiment model
