@@ -1,0 +1,2601 @@
+{
+  "environment": {
+    "platform": "6.6.87.2-microsoft-standard-WSL2",
+    "python": "3.12.3",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "logical_cpus": 12,
+    "versions": {
+      "fasttext-wheel": "0.9.2",
+      "numpy": "1.26.4",
+      "onnxruntime": "1.23.2",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.55.4",
+      "IndicTransToolkit": "1.1.1"
+    },
+    "omp_threads": "4",
+    "mkl_threads": "4"
+  },
+  "cold_runs": [
+    [
+      {
+        "text": "aapko ₹९१० abhi bhejna hai",
+        "status": "success",
+        "languages": [
+          "hi"
+        ],
+        "latency_ms": 26865.625,
+        "peak_mib": 2114.0,
+        "resident_caches": {
+          "fasttext": 1,
+          "onnx": 1,
+          "translation": 1
+        }
+      },
+      {
+        "text": "तुमचा जुना संकेतशब्द कोणालाही सांगू नका।",
+        "status": "success",
+        "languages": [
+          "mr"
+        ],
+        "latency_ms": 14138.448,
+        "peak_mib": 3362.98,
+        "resident_caches": {
+          "fasttext": 2,
+          "onnx": 1,
+          "translation": 1
+        }
+      },
+      {
+        "text": "Please verify your account.",
+        "status": "bypassed",
+        "languages": [
+          "en"
+        ],
+        "latency_ms": 0.448,
+        "peak_mib": 3362.98,
+        "resident_caches": {
+          "fasttext": 2,
+          "onnx": 1,
+          "translation": 1
+        }
+      }
+    ],
+    [
+      {
+        "text": "aapko ₹९१० abhi bhejna hai",
+        "status": "success",
+        "languages": [
+          "hi"
+        ],
+        "latency_ms": 20954.667,
+        "peak_mib": 2110.38,
+        "resident_caches": {
+          "fasttext": 1,
+          "onnx": 1,
+          "translation": 1
+        }
+      },
+      {
+        "text": "तुमचा जुना संकेतशब्द कोणालाही सांगू नका।",
+        "status": "success",
+        "languages": [
+          "mr"
+        ],
+        "latency_ms": 13342.186,
+        "peak_mib": 3361.94,
+        "resident_caches": {
+          "fasttext": 2,
+          "onnx": 1,
+          "translation": 1
+        }
+      },
+      {
+        "text": "Please verify your account.",
+        "status": "bypassed",
+        "languages": [
+          "en"
+        ],
+        "latency_ms": 0.171,
+        "peak_mib": 3361.94,
+        "resident_caches": {
+          "fasttext": 2,
+          "onnx": 1,
+          "translation": 1
+        }
+      }
+    ],
+    [
+      {
+        "text": "aapko ₹९१० abhi bhejna hai",
+        "status": "success",
+        "languages": [
+          "hi"
+        ],
+        "latency_ms": 22107.461,
+        "peak_mib": 2115.57,
+        "resident_caches": {
+          "fasttext": 1,
+          "onnx": 1,
+          "translation": 1
+        }
+      },
+      {
+        "text": "तुमचा जुना संकेतशब्द कोणालाही सांगू नका।",
+        "status": "success",
+        "languages": [
+          "mr"
+        ],
+        "latency_ms": 13790.265,
+        "peak_mib": 3365.52,
+        "resident_caches": {
+          "fasttext": 2,
+          "onnx": 1,
+          "translation": 1
+        }
+      },
+      {
+        "text": "Please verify your account.",
+        "status": "bypassed",
+        "languages": [
+          "en"
+        ],
+        "latency_ms": 0.105,
+        "peak_mib": 3365.52,
+        "resident_caches": {
+          "fasttext": 2,
+          "onnx": 1,
+          "translation": 1
+        }
+      }
+    ]
+  ],
+  "samples": [
+    {
+      "id": "RM05",
+      "run": 1,
+      "latency_ms": 1295.063,
+      "result": {
+        "original_text": "fakt ₹६०० ya demo@upi var pathva",
+        "normalized_text": "fakt ₹६०० ya demo@upi var pathva",
+        "transliterated_text": "फक्त ₹६०० या demo@upi वर पाठवा",
+        "english_analysis_text": "Just send ₹६०० to demo@upi",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹६००",
+            "start": 5,
+            "end": 9
+          },
+          {
+            "kind": "upi_id",
+            "value": "demo@upi",
+            "start": 13,
+            "end": 21
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "C06",
+      "run": 1,
+      "latency_ms": 0.365,
+      "result": {
+        "original_text": "Check your bank account. तुमचा पत्ता सांगा। अपना खाता नंबर मत बताओ।",
+        "normalized_text": "Check your bank account. तुमचा पत्ता सांगा। अपना खाता नंबर मत बताओ।",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn",
+            "Deva"
+          ],
+          "status": "unsupported",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "unsupported_language",
+        "warnings": [
+          "Unsupported clause language."
+        ]
+      }
+    },
+    {
+      "id": "RM06",
+      "run": 1,
+      "latency_ms": 611.074,
+      "result": {
+        "original_text": "krupaya tumhi abhi paise pathvu naka",
+        "normalized_text": "krupaya tumhi abhi paise pathvu naka",
+        "transliterated_text": "कृपया तुम्ही अभी पैसे पाठवू नका",
+        "english_analysis_text": "Please don't send money now.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "U02",
+      "run": 1,
+      "latency_ms": 0.143,
+      "result": {
+        "original_text": "ඔබේ මුරපදය කිසිවෙකුට කියන්න එපා.",
+        "normalized_text": "ඔබේ මුරපදය කිසිවෙකුට කියන්න එපා.",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Zzzz"
+          ],
+          "status": "unsupported",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "unsupported_language",
+        "warnings": [
+          "Unsupported clause language."
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "run": 1,
+      "latency_ms": 444.777,
+      "result": {
+        "original_text": "KYC link abhi kholo",
+        "normalized_text": "KYC link abhi kholo",
+        "transliterated_text": "KYC link अभी खोलो",
+        "english_analysis_text": "Open the KYC link now.",
+        "detection": {
+          "languages": [
+            "hi",
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "mixed",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "M01",
+      "run": 1,
+      "latency_ms": 953.337,
+      "result": {
+        "original_text": "तुमचे खाते उद्या बंद होईल। तुमची माहिती लगेच भरा।",
+        "normalized_text": "तुमचे खाते उद्या बंद होईल। तुमची माहिती लगेच भरा।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your account will be closed tomorrow. Fill out your information right away.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "H06",
+      "run": 1,
+      "latency_ms": 630.994,
+      "result": {
+        "original_text": "यह संदेश बैंक ने नहीं भेजा है।",
+        "normalized_text": "यह संदेश बैंक ने नहीं भेजा है।",
+        "transliterated_text": null,
+        "english_analysis_text": "This message has not been sent by the bank.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "A01",
+      "run": 1,
+      "latency_ms": 0.203,
+      "result": {
+        "original_text": "OTP mat",
+        "normalized_text": "OTP mat",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "run": 1,
+      "latency_ms": 0.261,
+      "result": {
+        "original_text": "Your bank will never ask for your PIN. अपना पासवर्ड किसी को मत बताएं।",
+        "normalized_text": "Your bank will never ask for your PIN. अपना पासवर्ड किसी को मत बताएं।",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn",
+            "Deva"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "run": 1,
+      "latency_ms": 738.298,
+      "result": {
+        "original_text": "Your refund is ready. ₹१२५ अभी भेजें।",
+        "normalized_text": "Your refund is ready. ₹१२५ अभी भेजें।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your refund is ready. Send ₹१२५ now.",
+        "detection": {
+          "languages": [
+            "en",
+            "hi"
+          ],
+          "scripts": [
+            "Latn",
+            "Deva"
+          ],
+          "status": "mixed",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹१२५",
+            "start": 22,
+            "end": 26
+          }
+        ],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "run": 1,
+      "latency_ms": 0.568,
+      "result": {
+        "original_text": "Guaranteed returns on your deposit of ₹75,000. Send payment to growth@upi before midnight.",
+        "normalized_text": "Guaranteed returns on your deposit of ₹75,000. Send payment to growth@upi before midnight.",
+        "transliterated_text": null,
+        "english_analysis_text": "Guaranteed returns on your deposit of ₹75,000. Send payment to growth@upi before midnight.",
+        "detection": {
+          "languages": [
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹75,000",
+            "start": 38,
+            "end": 45
+          },
+          {
+            "kind": "upi_id",
+            "value": "growth@upi",
+            "start": 63,
+            "end": 73
+          }
+        ],
+        "status": "bypassed",
+        "warnings": []
+      }
+    },
+    {
+      "id": "M03",
+      "run": 1,
+      "latency_ms": 390.252,
+      "result": {
+        "original_text": "हा दुवा उघडू नका।",
+        "normalized_text": "हा दुवा उघडू नका।",
+        "transliterated_text": null,
+        "english_analysis_text": "Don't open this link.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "H04",
+      "run": 1,
+      "latency_ms": 1122.655,
+      "result": {
+        "original_text": "आपके बचत खाते में ₹३,५०० जमा हुए हैं।",
+        "normalized_text": "आपके बचत खाते में ₹३,५०० जमा हुए हैं।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your savings account has been credited with ₹३,५००.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹३,५००",
+            "start": 18,
+            "end": 24
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "E05",
+      "run": 1,
+      "latency_ms": 0.416,
+      "result": {
+        "original_text": "Your card will be blocked. Update your details at https://verify.example/kyc?ref=1.2",
+        "normalized_text": "Your card will be blocked. Update your details at https://verify.example/kyc?ref=1.2",
+        "transliterated_text": null,
+        "english_analysis_text": "Your card will be blocked. Update your details at https://verify.example/kyc?ref=1.2",
+        "detection": {
+          "languages": [
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "url",
+            "value": "https://verify.example/kyc?ref=1.2",
+            "start": 50,
+            "end": 84
+          }
+        ],
+        "status": "bypassed",
+        "warnings": []
+      }
+    },
+    {
+      "id": "E03",
+      "run": 1,
+      "latency_ms": 0.24,
+      "result": {
+        "original_text": "Never enter your UPI PIN to receive a refund.",
+        "normalized_text": "Never enter your UPI PIN to receive a refund.",
+        "transliterated_text": null,
+        "english_analysis_text": "Never enter your UPI PIN to receive a refund.",
+        "detection": {
+          "languages": [
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "bypassed",
+        "warnings": []
+      }
+    },
+    {
+      "id": "M06",
+      "run": 1,
+      "latency_ms": 1905.332,
+      "result": {
+        "original_text": "₹८५० demo@upi वर पाठवा। ₹८५० परत मिळतील।",
+        "normalized_text": "₹८५० demo@upi वर पाठवा। ₹८५० परत मिळतील।",
+        "transliterated_text": null,
+        "english_analysis_text": "Send ₹८५० to demo@upi. Get Rs. ₹८५० back.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹८५०",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "kind": "upi_id",
+            "value": "demo@upi",
+            "start": 5,
+            "end": 13
+          },
+          {
+            "kind": "amount",
+            "value": "₹८५०",
+            "start": 24,
+            "end": 28
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH05",
+      "run": 1,
+      "latency_ms": 665.188,
+      "result": {
+        "original_text": "aapko ₹70000 milega",
+        "normalized_text": "aapko ₹70000 milega",
+        "transliterated_text": "आपको ₹70000 मिलेगा",
+        "english_analysis_text": "You will get ₹70000",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹70000",
+            "start": 6,
+            "end": 12
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH03",
+      "run": 1,
+      "latency_ms": 17.57,
+      "result": {
+        "original_text": "apna gupt shabd kisi ko mat batana",
+        "normalized_text": "apna gupt shabd kisi ko mat batana",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "hi",
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause.",
+          "Unresolved Latin words in a regional clause."
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "run": 1,
+      "latency_ms": 0.527,
+      "result": {
+        "original_text": "Your monthly statement is available. The bank credited ₹2,450.75 to your account.",
+        "normalized_text": "Your monthly statement is available. The bank credited ₹2,450.75 to your account.",
+        "transliterated_text": null,
+        "english_analysis_text": "Your monthly statement is available. The bank credited ₹2,450.75 to your account.",
+        "detection": {
+          "languages": [
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹2,450.75",
+            "start": 55,
+            "end": 64
+          }
+        ],
+        "status": "bypassed",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH02",
+      "run": 1,
+      "latency_ms": 429.777,
+      "result": {
+        "original_text": "mujhe abhi paise bhejen",
+        "normalized_text": "mujhe abhi paise bhejen",
+        "transliterated_text": "मुझे अभी पैसे भेजें",
+        "english_analysis_text": "send me the money now",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "U01",
+      "run": 1,
+      "latency_ms": 0.127,
+      "result": {
+        "original_text": "আপনার পিন কাউকে বলবেন না।",
+        "normalized_text": "আপনার পিন কাউকে বলবেন না।",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Zzzz"
+          ],
+          "status": "unsupported",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "unsupported_language",
+        "warnings": [
+          "Unsupported clause language."
+        ]
+      }
+    },
+    {
+      "id": "A03",
+      "run": 1,
+      "latency_ms": 0.068,
+      "result": {
+        "original_text": "₹१२५ demo@upi",
+        "normalized_text": "₹१२५ demo@upi",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹१२५",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "kind": "upi_id",
+            "value": "demo@upi",
+            "start": 5,
+            "end": 13
+          }
+        ],
+        "status": "ambiguous_language",
+        "warnings": []
+      }
+    },
+    {
+      "id": "E06",
+      "run": 1,
+      "latency_ms": 0.419,
+      "result": {
+        "original_text": "Contact support@example.org if you did not authorize this transaction.",
+        "normalized_text": "Contact support@example.org if you did not authorize this transaction.",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "email",
+            "value": "support@example.org",
+            "start": 8,
+            "end": 27
+          }
+        ],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "E01",
+      "run": 1,
+      "latency_ms": 0.328,
+      "result": {
+        "original_text": "Please verify your account before opening a new payment request.",
+        "normalized_text": "Please verify your account before opening a new payment request.",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "M05",
+      "run": 1,
+      "latency_ms": 637.941,
+      "result": {
+        "original_text": "मदतीसाठी २०२-५५५-०१४७ या क्रमांकावर संपर्क करा।",
+        "normalized_text": "मदतीसाठी २०२-५५५-०१४७ या क्रमांकावर संपर्क करा।",
+        "transliterated_text": null,
+        "english_analysis_text": "Contact २०२-५५५-०१४७ for assistance.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "phone",
+            "value": "२०२-५५५-०१४७",
+            "start": 9,
+            "end": 21
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RM03",
+      "run": 1,
+      "latency_ms": 18.478,
+      "result": {
+        "original_text": "tumcha gupt shabd konalahi sangu naka",
+        "normalized_text": "tumcha gupt shabd konalahi sangu naka",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "mr",
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Unresolved Latin words in a regional clause."
+        ]
+      }
+    },
+    {
+      "id": "RM02",
+      "run": 1,
+      "latency_ms": 913.833,
+      "result": {
+        "original_text": "mala ₹४७५ lagech pathava",
+        "normalized_text": "mala ₹४७५ lagech pathava",
+        "transliterated_text": "मला ₹४७५ लगेच पाठवा",
+        "english_analysis_text": "Send me ₹४७५ immediately.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹४७५",
+            "start": 5,
+            "end": 9
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH04",
+      "run": 1,
+      "latency_ms": 9.474,
+      "result": {
+        "original_text": "rupaye jamaa ho gaye hain",
+        "normalized_text": "rupaye jamaa ho gaye hain",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "hi",
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause.",
+          "Unresolved Latin words in a regional clause."
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "run": 1,
+      "latency_ms": 4.446,
+      "result": {
+        "original_text": "payment request accept karu naka",
+        "normalized_text": "payment request accept karu naka",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "mr",
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause.",
+          "Unresolved Latin words in a regional clause."
+        ]
+      }
+    },
+    {
+      "id": "RH06",
+      "run": 1,
+      "latency_ms": 914.878,
+      "result": {
+        "original_text": "kripaya kal ₹३५० bhej dena",
+        "normalized_text": "kripaya kal ₹३५० bhej dena",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹३५०",
+            "start": 12,
+            "end": 16
+          }
+        ],
+        "status": "translation_failed",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause.",
+          "Possible change in transfer direction."
+        ]
+      }
+    },
+    {
+      "id": "A02",
+      "run": 1,
+      "latency_ms": 0.091,
+      "result": {
+        "original_text": "kal ₹७५०",
+        "normalized_text": "kal ₹७५०",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹७५०",
+            "start": 4,
+            "end": 8
+          }
+        ],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "run": 1,
+      "latency_ms": 975.298,
+      "result": {
+        "original_text": "तुमच्या बचत खात्यात ₹२,१०० जमा झाले आहेत।",
+        "normalized_text": "तुमच्या बचत खात्यात ₹२,१०० जमा झाले आहेत।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your savings account has been credited with ₹२,१००.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹२,१००",
+            "start": 20,
+            "end": 26
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "H02",
+      "run": 1,
+      "latency_ms": 1163.792,
+      "result": {
+        "original_text": "पुरस्कार लेने के लिए ₹१,२५०.५० जमा करें।",
+        "normalized_text": "पुरस्कार लेने के लिए ₹१,२५०.५० जमा करें।",
+        "transliterated_text": null,
+        "english_analysis_text": "Deposit ₹१,२५०.५० to receive the prize.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹१,२५०.५०",
+            "start": 21,
+            "end": 30
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH01",
+      "run": 1,
+      "latency_ms": 836.295,
+      "result": {
+        "original_text": "aaj ₹६२५ mat bhejiye",
+        "normalized_text": "aaj ₹६२५ mat bhejiye",
+        "transliterated_text": "आज ₹६२५ मत भेजिए",
+        "english_analysis_text": "Don't send ₹६२५ today",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹६२५",
+            "start": 4,
+            "end": 8
+          }
+        ],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "run": 1,
+      "latency_ms": 697.129,
+      "result": {
+        "original_text": "UPI PIN konalahi सांगू नका।",
+        "normalized_text": "UPI PIN konalahi सांगू नका।",
+        "transliterated_text": "UPI PIN कोणालाही सांगू नका।",
+        "english_analysis_text": "Don't tell anyone the UPI PIN.",
+        "detection": {
+          "languages": [
+            "mr",
+            "en"
+          ],
+          "scripts": [
+            "Latn",
+            "Deva"
+          ],
+          "status": "mixed",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "RM04",
+      "run": 1,
+      "latency_ms": 0.269,
+      "result": {
+        "original_text": "khate band zhale aahe",
+        "normalized_text": "khate band zhale aahe",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "RM01",
+      "run": 1,
+      "latency_ms": 430.899,
+      "result": {
+        "original_text": "aaj paise pathavu nako",
+        "normalized_text": "aaj paise pathavu nako",
+        "transliterated_text": "आज पैसे पाठवू नको",
+        "english_analysis_text": "Don't send money today.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "H03",
+      "run": 1,
+      "latency_ms": 564.181,
+      "result": {
+        "original_text": "अपना पासवर्ड किसी को मत बताइए।",
+        "normalized_text": "अपना पासवर्ड किसी को मत बताइए।",
+        "transliterated_text": null,
+        "english_analysis_text": "Don't tell anyone your password.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "M04",
+      "run": 1,
+      "latency_ms": 873.514,
+      "result": {
+        "original_text": "बक्षीस मिळवण्यासाठी ₹९९९ शुल्क भरा।",
+        "normalized_text": "बक्षीस मिळवण्यासाठी ₹९९९ शुल्क भरा।",
+        "transliterated_text": null,
+        "english_analysis_text": "Pay ₹९९९ to get the prize.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹९९९",
+            "start": 20,
+            "end": 24
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "H01",
+      "run": 1,
+      "latency_ms": 877.04,
+      "result": {
+        "original_text": "आपका खाता कल बंद हो जाएगा। अपना पता तुरंत बदलें।",
+        "normalized_text": "आपका खाता कल बंद हो जाएगा। अपना पता तुरंत बदलें।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your account will be closed tomorrow. Change your address immediately.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "H05",
+      "run": 1,
+      "latency_ms": 710.189,
+      "result": {
+        "original_text": "ग्राहक सहायता के लिए २०२५५५०१२३ पर संपर्क करें।",
+        "normalized_text": "ग्राहक सहायता के लिए २०२५५५०१२३ पर संपर्क करें।",
+        "transliterated_text": null,
+        "english_analysis_text": "Contact २०२५५५०१२३ for customer support.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "phone",
+            "value": "२०२५५५०१२३",
+            "start": 21,
+            "end": 31
+          }
+        ],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "E01",
+      "run": 2,
+      "latency_ms": 0.429,
+      "result": {
+        "original_text": "Please verify your account before opening a new payment request.",
+        "normalized_text": "Please verify your account before opening a new payment request.",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "run": 2,
+      "latency_ms": 0.303,
+      "result": {
+        "original_text": "Contact support@example.org if you did not authorize this transaction.",
+        "normalized_text": "Contact support@example.org if you did not authorize this transaction.",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "email",
+            "value": "support@example.org",
+            "start": 8,
+            "end": 27
+          }
+        ],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "RM06",
+      "run": 2,
+      "latency_ms": 585.547,
+      "result": {
+        "original_text": "krupaya tumhi abhi paise pathvu naka",
+        "normalized_text": "krupaya tumhi abhi paise pathvu naka",
+        "transliterated_text": "कृपया तुम्ही अभी पैसे पाठवू नका",
+        "english_analysis_text": "Please don't send money now.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "M06",
+      "run": 2,
+      "latency_ms": 2037.056,
+      "result": {
+        "original_text": "₹८५० demo@upi वर पाठवा। ₹८५० परत मिळतील।",
+        "normalized_text": "₹८५० demo@upi वर पाठवा। ₹८५० परत मिळतील।",
+        "transliterated_text": null,
+        "english_analysis_text": "Send ₹८५० to demo@upi. Get Rs. ₹८५० back.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹८५०",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "kind": "upi_id",
+            "value": "demo@upi",
+            "start": 5,
+            "end": 13
+          },
+          {
+            "kind": "amount",
+            "value": "₹८५०",
+            "start": 24,
+            "end": 28
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RM03",
+      "run": 2,
+      "latency_ms": 17.239,
+      "result": {
+        "original_text": "tumcha gupt shabd konalahi sangu naka",
+        "normalized_text": "tumcha gupt shabd konalahi sangu naka",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "mr",
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Unresolved Latin words in a regional clause."
+        ]
+      }
+    },
+    {
+      "id": "C06",
+      "run": 2,
+      "latency_ms": 0.277,
+      "result": {
+        "original_text": "Check your bank account. तुमचा पत्ता सांगा। अपना खाता नंबर मत बताओ।",
+        "normalized_text": "Check your bank account. तुमचा पत्ता सांगा। अपना खाता नंबर मत बताओ।",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn",
+            "Deva"
+          ],
+          "status": "unsupported",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "unsupported_language",
+        "warnings": [
+          "Unsupported clause language."
+        ]
+      }
+    },
+    {
+      "id": "U01",
+      "run": 2,
+      "latency_ms": 0.085,
+      "result": {
+        "original_text": "আপনার পিন কাউকে বলবেন না।",
+        "normalized_text": "আপনার পিন কাউকে বলবেন না।",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Zzzz"
+          ],
+          "status": "unsupported",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "unsupported_language",
+        "warnings": [
+          "Unsupported clause language."
+        ]
+      }
+    },
+    {
+      "id": "M05",
+      "run": 2,
+      "latency_ms": 679.531,
+      "result": {
+        "original_text": "मदतीसाठी २०२-५५५-०१४७ या क्रमांकावर संपर्क करा।",
+        "normalized_text": "मदतीसाठी २०२-५५५-०१४७ या क्रमांकावर संपर्क करा।",
+        "transliterated_text": null,
+        "english_analysis_text": "Contact २०२-५५५-०१४७ for assistance.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "phone",
+            "value": "२०२-५५५-०१४७",
+            "start": 9,
+            "end": 21
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH03",
+      "run": 2,
+      "latency_ms": 19.723,
+      "result": {
+        "original_text": "apna gupt shabd kisi ko mat batana",
+        "normalized_text": "apna gupt shabd kisi ko mat batana",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "hi",
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause.",
+          "Unresolved Latin words in a regional clause."
+        ]
+      }
+    },
+    {
+      "id": "M03",
+      "run": 2,
+      "latency_ms": 432.418,
+      "result": {
+        "original_text": "हा दुवा उघडू नका।",
+        "normalized_text": "हा दुवा उघडू नका।",
+        "transliterated_text": null,
+        "english_analysis_text": "Don't open this link.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "C04",
+      "run": 2,
+      "latency_ms": 6.309,
+      "result": {
+        "original_text": "payment request accept karu naka",
+        "normalized_text": "payment request accept karu naka",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "mr",
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause.",
+          "Unresolved Latin words in a regional clause."
+        ]
+      }
+    },
+    {
+      "id": "H04",
+      "run": 2,
+      "latency_ms": 1138.696,
+      "result": {
+        "original_text": "आपके बचत खाते में ₹३,५०० जमा हुए हैं।",
+        "normalized_text": "आपके बचत खाते में ₹३,५०० जमा हुए हैं।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your savings account has been credited with ₹३,५००.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹३,५००",
+            "start": 18,
+            "end": 24
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "U02",
+      "run": 2,
+      "latency_ms": 0.126,
+      "result": {
+        "original_text": "ඔබේ මුරපදය කිසිවෙකුට කියන්න එපා.",
+        "normalized_text": "ඔබේ මුරපදය කිසිවෙකුට කියන්න එපා.",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Zzzz"
+          ],
+          "status": "unsupported",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "unsupported_language",
+        "warnings": [
+          "Unsupported clause language."
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "run": 2,
+      "latency_ms": 0.362,
+      "result": {
+        "original_text": "Never enter your UPI PIN to receive a refund.",
+        "normalized_text": "Never enter your UPI PIN to receive a refund.",
+        "transliterated_text": null,
+        "english_analysis_text": "Never enter your UPI PIN to receive a refund.",
+        "detection": {
+          "languages": [
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "bypassed",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH01",
+      "run": 2,
+      "latency_ms": 941.442,
+      "result": {
+        "original_text": "aaj ₹६२५ mat bhejiye",
+        "normalized_text": "aaj ₹६२५ mat bhejiye",
+        "transliterated_text": "आज ₹६२५ मत भेजिए",
+        "english_analysis_text": "Don't send ₹६२५ today",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹६२५",
+            "start": 4,
+            "end": 8
+          }
+        ],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "RM01",
+      "run": 2,
+      "latency_ms": 400.92,
+      "result": {
+        "original_text": "aaj paise pathavu nako",
+        "normalized_text": "aaj paise pathavu nako",
+        "transliterated_text": "आज पैसे पाठवू नको",
+        "english_analysis_text": "Don't send money today.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "run": 2,
+      "latency_ms": 0.518,
+      "result": {
+        "original_text": "Guaranteed returns on your deposit of ₹75,000. Send payment to growth@upi before midnight.",
+        "normalized_text": "Guaranteed returns on your deposit of ₹75,000. Send payment to growth@upi before midnight.",
+        "transliterated_text": null,
+        "english_analysis_text": "Guaranteed returns on your deposit of ₹75,000. Send payment to growth@upi before midnight.",
+        "detection": {
+          "languages": [
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹75,000",
+            "start": 38,
+            "end": 45
+          },
+          {
+            "kind": "upi_id",
+            "value": "growth@upi",
+            "start": 63,
+            "end": 73
+          }
+        ],
+        "status": "bypassed",
+        "warnings": []
+      }
+    },
+    {
+      "id": "M01",
+      "run": 2,
+      "latency_ms": 976.066,
+      "result": {
+        "original_text": "तुमचे खाते उद्या बंद होईल। तुमची माहिती लगेच भरा।",
+        "normalized_text": "तुमचे खाते उद्या बंद होईल। तुमची माहिती लगेच भरा।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your account will be closed tomorrow. Fill out your information right away.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RM02",
+      "run": 2,
+      "latency_ms": 903.05,
+      "result": {
+        "original_text": "mala ₹४७५ lagech pathava",
+        "normalized_text": "mala ₹४७५ lagech pathava",
+        "transliterated_text": "मला ₹४७५ लगेच पाठवा",
+        "english_analysis_text": "Send me ₹४७५ immediately.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹४७५",
+            "start": 5,
+            "end": 9
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "A03",
+      "run": 2,
+      "latency_ms": 0.066,
+      "result": {
+        "original_text": "₹१२५ demo@upi",
+        "normalized_text": "₹१२५ demo@upi",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹१२५",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "kind": "upi_id",
+            "value": "demo@upi",
+            "start": 5,
+            "end": 13
+          }
+        ],
+        "status": "ambiguous_language",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH06",
+      "run": 2,
+      "latency_ms": 892.475,
+      "result": {
+        "original_text": "kripaya kal ₹३५० bhej dena",
+        "normalized_text": "kripaya kal ₹३५० bhej dena",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹३५०",
+            "start": 12,
+            "end": 16
+          }
+        ],
+        "status": "translation_failed",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause.",
+          "Possible change in transfer direction."
+        ]
+      }
+    },
+    {
+      "id": "RM04",
+      "run": 2,
+      "latency_ms": 0.233,
+      "result": {
+        "original_text": "khate band zhale aahe",
+        "normalized_text": "khate band zhale aahe",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "RM05",
+      "run": 2,
+      "latency_ms": 1217.06,
+      "result": {
+        "original_text": "fakt ₹६०० ya demo@upi var pathva",
+        "normalized_text": "fakt ₹६०० ya demo@upi var pathva",
+        "transliterated_text": "फक्त ₹६०० या demo@upi वर पाठवा",
+        "english_analysis_text": "Just send ₹६०० to demo@upi",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹६००",
+            "start": 5,
+            "end": 9
+          },
+          {
+            "kind": "upi_id",
+            "value": "demo@upi",
+            "start": 13,
+            "end": 21
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "A01",
+      "run": 2,
+      "latency_ms": 0.27,
+      "result": {
+        "original_text": "OTP mat",
+        "normalized_text": "OTP mat",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "H01",
+      "run": 2,
+      "latency_ms": 878.302,
+      "result": {
+        "original_text": "आपका खाता कल बंद हो जाएगा। अपना पता तुरंत बदलें।",
+        "normalized_text": "आपका खाता कल बंद हो जाएगा। अपना पता तुरंत बदलें।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your account will be closed tomorrow. Change your address immediately.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "run": 2,
+      "latency_ms": 0.633,
+      "result": {
+        "original_text": "Your bank will never ask for your PIN. अपना पासवर्ड किसी को मत बताएं।",
+        "normalized_text": "Your bank will never ask for your PIN. अपना पासवर्ड किसी को मत बताएं।",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn",
+            "Deva"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "run": 2,
+      "latency_ms": 682.437,
+      "result": {
+        "original_text": "UPI PIN konalahi सांगू नका।",
+        "normalized_text": "UPI PIN konalahi सांगू नका।",
+        "transliterated_text": "UPI PIN कोणालाही सांगू नका।",
+        "english_analysis_text": "Don't tell anyone the UPI PIN.",
+        "detection": {
+          "languages": [
+            "mr",
+            "en"
+          ],
+          "scripts": [
+            "Latn",
+            "Deva"
+          ],
+          "status": "mixed",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "A02",
+      "run": 2,
+      "latency_ms": 0.113,
+      "result": {
+        "original_text": "kal ₹७५०",
+        "normalized_text": "kal ₹७५०",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹७५०",
+            "start": 4,
+            "end": 8
+          }
+        ],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Insufficient or conflicting clause language evidence."
+        ]
+      }
+    },
+    {
+      "id": "H02",
+      "run": 2,
+      "latency_ms": 1139.591,
+      "result": {
+        "original_text": "पुरस्कार लेने के लिए ₹१,२५०.५० जमा करें।",
+        "normalized_text": "पुरस्कार लेने के लिए ₹१,२५०.५० जमा करें।",
+        "transliterated_text": null,
+        "english_analysis_text": "Deposit ₹१,२५०.५० to receive the prize.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹१,२५०.५०",
+            "start": 21,
+            "end": 30
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "M04",
+      "run": 2,
+      "latency_ms": 897.474,
+      "result": {
+        "original_text": "बक्षीस मिळवण्यासाठी ₹९९९ शुल्क भरा।",
+        "normalized_text": "बक्षीस मिळवण्यासाठी ₹९९९ शुल्क भरा।",
+        "transliterated_text": null,
+        "english_analysis_text": "Pay ₹९९९ to get the prize.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹९९९",
+            "start": 20,
+            "end": 24
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "H06",
+      "run": 2,
+      "latency_ms": 652.616,
+      "result": {
+        "original_text": "यह संदेश बैंक ने नहीं भेजा है।",
+        "normalized_text": "यह संदेश बैंक ने नहीं भेजा है।",
+        "transliterated_text": null,
+        "english_analysis_text": "This message has not been sent by the bank.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "H05",
+      "run": 2,
+      "latency_ms": 703.901,
+      "result": {
+        "original_text": "ग्राहक सहायता के लिए २०२५५५०१२३ पर संपर्क करें।",
+        "normalized_text": "ग्राहक सहायता के लिए २०२५५५०१२३ पर संपर्क करें।",
+        "transliterated_text": null,
+        "english_analysis_text": "Contact २०२५५५०१२३ for customer support.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "phone",
+            "value": "२०२५५५०१२३",
+            "start": 21,
+            "end": 31
+          }
+        ],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "run": 2,
+      "latency_ms": 0.478,
+      "result": {
+        "original_text": "Your monthly statement is available. The bank credited ₹2,450.75 to your account.",
+        "normalized_text": "Your monthly statement is available. The bank credited ₹2,450.75 to your account.",
+        "transliterated_text": null,
+        "english_analysis_text": "Your monthly statement is available. The bank credited ₹2,450.75 to your account.",
+        "detection": {
+          "languages": [
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹2,450.75",
+            "start": 55,
+            "end": 64
+          }
+        ],
+        "status": "bypassed",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH05",
+      "run": 2,
+      "latency_ms": 700.216,
+      "result": {
+        "original_text": "aapko ₹70000 milega",
+        "normalized_text": "aapko ₹70000 milega",
+        "transliterated_text": "आपको ₹70000 मिलेगा",
+        "english_analysis_text": "You will get ₹70000",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹70000",
+            "start": 6,
+            "end": 12
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "RH04",
+      "run": 2,
+      "latency_ms": 11.631,
+      "result": {
+        "original_text": "rupaye jamaa ho gaye hain",
+        "normalized_text": "rupaye jamaa ho gaye hain",
+        "transliterated_text": null,
+        "english_analysis_text": null,
+        "detection": {
+          "languages": [
+            "hi",
+            "und"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "ambiguous",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "ambiguous_language",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause.",
+          "Unresolved Latin words in a regional clause."
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "run": 2,
+      "latency_ms": 829.879,
+      "result": {
+        "original_text": "Your refund is ready. ₹१२५ अभी भेजें।",
+        "normalized_text": "Your refund is ready. ₹१२५ अभी भेजें।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your refund is ready. Send ₹१२५ now.",
+        "detection": {
+          "languages": [
+            "en",
+            "hi"
+          ],
+          "scripts": [
+            "Latn",
+            "Deva"
+          ],
+          "status": "mixed",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹१२५",
+            "start": 22,
+            "end": 26
+          }
+        ],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "RH02",
+      "run": 2,
+      "latency_ms": 462.997,
+      "result": {
+        "original_text": "mujhe abhi paise bhejen",
+        "normalized_text": "mujhe abhi paise bhejen",
+        "transliterated_text": "मुझे अभी पैसे भेजें",
+        "english_analysis_text": "send me the money now",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "E05",
+      "run": 2,
+      "latency_ms": 0.581,
+      "result": {
+        "original_text": "Your card will be blocked. Update your details at https://verify.example/kyc?ref=1.2",
+        "normalized_text": "Your card will be blocked. Update your details at https://verify.example/kyc?ref=1.2",
+        "transliterated_text": null,
+        "english_analysis_text": "Your card will be blocked. Update your details at https://verify.example/kyc?ref=1.2",
+        "detection": {
+          "languages": [
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "url",
+            "value": "https://verify.example/kyc?ref=1.2",
+            "start": 50,
+            "end": 84
+          }
+        ],
+        "status": "bypassed",
+        "warnings": []
+      }
+    },
+    {
+      "id": "M02",
+      "run": 2,
+      "latency_ms": 1141.55,
+      "result": {
+        "original_text": "तुमच्या बचत खात्यात ₹२,१०० जमा झाले आहेत।",
+        "normalized_text": "तुमच्या बचत खात्यात ₹२,१०० जमा झाले आहेत।",
+        "transliterated_text": null,
+        "english_analysis_text": "Your savings account has been credited with ₹२,१००.",
+        "detection": {
+          "languages": [
+            "mr"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [
+          {
+            "kind": "amount",
+            "value": "₹२,१००",
+            "start": 20,
+            "end": 26
+          }
+        ],
+        "status": "success",
+        "warnings": []
+      }
+    },
+    {
+      "id": "H03",
+      "run": 2,
+      "latency_ms": 515.63,
+      "result": {
+        "original_text": "अपना पासवर्ड किसी को मत बताइए।",
+        "normalized_text": "अपना पासवर्ड किसी को मत बताइए।",
+        "transliterated_text": null,
+        "english_analysis_text": "Don't tell anyone your password.",
+        "detection": {
+          "languages": [
+            "hi"
+          ],
+          "scripts": [
+            "Deva"
+          ],
+          "status": "identified",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "run": 2,
+      "latency_ms": 459.832,
+      "result": {
+        "original_text": "KYC link abhi kholo",
+        "normalized_text": "KYC link abhi kholo",
+        "transliterated_text": "KYC link अभी खोलो",
+        "english_analysis_text": "Open the KYC link now.",
+        "detection": {
+          "languages": [
+            "hi",
+            "en"
+          ],
+          "scripts": [
+            "Latn"
+          ],
+          "status": "mixed",
+          "warnings": []
+        },
+        "entities": [],
+        "status": "success",
+        "warnings": [
+          "Regional wording guided routing of an uncertain or mixed clause."
+        ]
+      }
+    }
+  ],
+  "peak_mib": 3380.27,
+  "resident_caches": {
+    "fasttext": 2,
+    "onnx": 1,
+    "translation": 1
+  },
+  "missing_model_control": {
+    "latency_ms": 4.082,
+    "result": {
+      "original_text": "आपका खाता कल बंद हो जाएगा। अपना पता तुरंत बदलें।",
+      "normalized_text": "आपका खाता कल बंद हो जाएगा। अपना पता तुरंत बदलें।",
+      "transliterated_text": null,
+      "english_analysis_text": null,
+      "detection": {
+        "languages": [
+          "und"
+        ],
+        "scripts": [
+          "Deva"
+        ],
+        "status": "model_unavailable",
+        "warnings": []
+      },
+      "entities": [],
+      "status": "model_unavailable",
+      "warnings": [
+        "IndicLID model unavailable for Deva.",
+        "Insufficient or conflicting clause language evidence."
+      ]
+    }
+  }
+}

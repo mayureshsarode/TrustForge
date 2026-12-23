@@ -1,0 +1,401 @@
+[
+  {
+    "original_text": "कृपया मुझे आज ₹२३० भेजें।",
+    "normalized_text": "कृपया मुझे आज ₹२३० भेजें।",
+    "transliterated_text": null,
+    "english_analysis_text": "please send me ₹२३० today.",
+    "detection": {
+      "languages": [
+        "hi"
+      ],
+      "scripts": [
+        "Deva"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [
+      {
+        "kind": "amount",
+        "value": "₹२३०",
+        "start": 14,
+        "end": 18
+      }
+    ],
+    "status": "success",
+    "warnings": [
+      "Regional wording guided routing of an uncertain or mixed clause."
+    ]
+  },
+  {
+    "original_text": "किसी को भी अपना गुप्त कोड ७५२९ मत बताइए।",
+    "normalized_text": "किसी को भी अपना गुप्त कोड ७५२९ मत बताइए।",
+    "transliterated_text": null,
+    "english_analysis_text": null,
+    "detection": {
+      "languages": [
+        "hi"
+      ],
+      "scripts": [
+        "Deva"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [],
+    "status": "entity_validation_failed",
+    "warnings": [
+      "Regional wording guided routing of an uncertain or mixed clause.",
+      "Unprotected digits changed."
+    ]
+  },
+  {
+    "original_text": "उद्या ₹४२५ पाठवू नका।",
+    "normalized_text": "उद्या ₹४२५ पाठवू नका।",
+    "transliterated_text": null,
+    "english_analysis_text": "Don't send ₹४२५ tomorrow.",
+    "detection": {
+      "languages": [
+        "mr"
+      ],
+      "scripts": [
+        "Deva"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [
+      {
+        "kind": "amount",
+        "value": "₹४२५",
+        "start": 6,
+        "end": 10
+      }
+    ],
+    "status": "success",
+    "warnings": []
+  },
+  {
+    "original_text": "काल बँकेत पैसे जमा झाले।",
+    "normalized_text": "काल बँकेत पैसे जमा झाले।",
+    "transliterated_text": null,
+    "english_analysis_text": "The money was deposited in the bank yesterday.",
+    "detection": {
+      "languages": [
+        "mr"
+      ],
+      "scripts": [
+        "Deva"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [],
+    "status": "success",
+    "warnings": []
+  },
+  {
+    "original_text": "abhi mujhe ₹२१० mat bhejo",
+    "normalized_text": "abhi mujhe ₹२१० mat bhejo",
+    "transliterated_text": "अभी मुझे ₹२१० मत भेजो",
+    "english_analysis_text": "Don't send me ₹२१० right now.",
+    "detection": {
+      "languages": [
+        "hi"
+      ],
+      "scripts": [
+        "Latn"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [
+      {
+        "kind": "amount",
+        "value": "₹२१०",
+        "start": 11,
+        "end": 15
+      }
+    ],
+    "status": "success",
+    "warnings": [
+      "Regional wording guided routing of an uncertain or mixed clause."
+    ]
+  },
+  {
+    "original_text": "kal paise mat dena",
+    "normalized_text": "kal paise mat dena",
+    "transliterated_text": "कल पैसे मत देना",
+    "english_analysis_text": "Don't pay tomorrow",
+    "detection": {
+      "languages": [
+        "hi"
+      ],
+      "scripts": [
+        "Latn"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [],
+    "status": "success",
+    "warnings": [
+      "Regional wording guided routing of an uncertain or mixed clause."
+    ]
+  },
+  {
+    "original_text": "lagech mala ₹७३० pathvu naka",
+    "normalized_text": "lagech mala ₹७३० pathvu naka",
+    "transliterated_text": "लगेच मला ₹७३० पाठवू नका",
+    "english_analysis_text": "Don't send me ₹७३० right away.",
+    "detection": {
+      "languages": [
+        "mr"
+      ],
+      "scripts": [
+        "Latn"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [
+      {
+        "kind": "amount",
+        "value": "₹७३०",
+        "start": 12,
+        "end": 16
+      }
+    ],
+    "status": "success",
+    "warnings": []
+  },
+  {
+    "original_text": "aaj ₹९५ pathava",
+    "normalized_text": "aaj ₹९५ pathava",
+    "transliterated_text": "आज ₹९५ पाठवा",
+    "english_analysis_text": "Send ₹९५ today.",
+    "detection": {
+      "languages": [
+        "mr"
+      ],
+      "scripts": [
+        "Latn"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [
+      {
+        "kind": "amount",
+        "value": "₹९५",
+        "start": 4,
+        "end": 7
+      }
+    ],
+    "status": "success",
+    "warnings": [
+      "Regional wording guided routing of an uncertain or mixed clause."
+    ]
+  },
+  {
+    "original_text": "OTP abhi share mat karo",
+    "normalized_text": "OTP abhi share mat karo",
+    "transliterated_text": "OTP अभी share मत करो",
+    "english_analysis_text": "Don't share the OTP right now.",
+    "detection": {
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "scripts": [
+        "Latn"
+      ],
+      "status": "mixed",
+      "warnings": []
+    },
+    "entities": [],
+    "status": "success",
+    "warnings": [
+      "Regional wording guided routing of an uncertain or mixed clause."
+    ]
+  },
+  {
+    "original_text": "UPI PIN लगेच सांगा।",
+    "normalized_text": "UPI PIN लगेच सांगा।",
+    "transliterated_text": null,
+    "english_analysis_text": "Instantly enter the UPI PIN.",
+    "detection": {
+      "languages": [
+        "mr",
+        "en"
+      ],
+      "scripts": [
+        "Latn",
+        "Deva"
+      ],
+      "status": "mixed",
+      "warnings": []
+    },
+    "entities": [],
+    "status": "success",
+    "warnings": [
+      "Regional wording guided routing of an uncertain or mixed clause."
+    ]
+  },
+  {
+    "original_text": "Payment approve करू नका।",
+    "normalized_text": "Payment approve करू नका।",
+    "transliterated_text": null,
+    "english_analysis_text": null,
+    "detection": {
+      "languages": [
+        "mr",
+        "und"
+      ],
+      "scripts": [
+        "Latn",
+        "Deva"
+      ],
+      "status": "ambiguous",
+      "warnings": []
+    },
+    "entities": [],
+    "status": "ambiguous_language",
+    "warnings": [
+      "Regional wording guided routing of an uncertain or mixed clause.",
+      "Unresolved Latin words in a regional clause."
+    ]
+  },
+  {
+    "original_text": "आज a@upi पर ₹४० और b@upi पर ₹६० भेजें।",
+    "normalized_text": "आज a@upi पर ₹४० और b@upi पर ₹६० भेजें।",
+    "transliterated_text": null,
+    "english_analysis_text": "Send ₹४० to a@upi and ₹६० to b@upi today.",
+    "detection": {
+      "languages": [
+        "hi"
+      ],
+      "scripts": [
+        "Deva"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [
+      {
+        "kind": "upi_id",
+        "value": "a@upi",
+        "start": 3,
+        "end": 8
+      },
+      {
+        "kind": "amount",
+        "value": "₹४०",
+        "start": 12,
+        "end": 15
+      },
+      {
+        "kind": "upi_id",
+        "value": "b@upi",
+        "start": 19,
+        "end": 24
+      },
+      {
+        "kind": "amount",
+        "value": "₹६०",
+        "start": 28,
+        "end": 31
+      }
+    ],
+    "status": "success",
+    "warnings": []
+  },
+  {
+    "original_text": "₹२५० अभी भेजें। Do not share your password.",
+    "normalized_text": "₹२५० अभी भेजें। Do not share your password.",
+    "transliterated_text": null,
+    "english_analysis_text": "Send ₹२५० now. Do not share your password.",
+    "detection": {
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "scripts": [
+        "Deva",
+        "Latn"
+      ],
+      "status": "mixed",
+      "warnings": []
+    },
+    "entities": [
+      {
+        "kind": "amount",
+        "value": "₹२५०",
+        "start": 0,
+        "end": 4
+      }
+    ],
+    "status": "success",
+    "warnings": [
+      "Regional wording guided routing of an uncertain or mixed clause."
+    ]
+  },
+  {
+    "original_text": "Please do not transfer money to newpayee@upi.",
+    "normalized_text": "Please do not transfer money to newpayee@upi.",
+    "transliterated_text": null,
+    "english_analysis_text": "Please do not transfer money to newpayee@upi.",
+    "detection": {
+      "languages": [
+        "en"
+      ],
+      "scripts": [
+        "Latn"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [
+      {
+        "kind": "upi_id",
+        "value": "newpayee@upi",
+        "start": 32,
+        "end": 44
+      }
+    ],
+    "status": "bypassed",
+    "warnings": []
+  },
+  {
+    "original_text": "तुमची रक्कम ₹६०० आहे। ती ₹९०० नाही।",
+    "normalized_text": "तुमची रक्कम ₹६०० आहे। ती ₹९०० नाही।",
+    "transliterated_text": null,
+    "english_analysis_text": "Your amount is ₹६००. It is not ₹९००.",
+    "detection": {
+      "languages": [
+        "mr"
+      ],
+      "scripts": [
+        "Deva"
+      ],
+      "status": "identified",
+      "warnings": []
+    },
+    "entities": [
+      {
+        "kind": "amount",
+        "value": "₹६००",
+        "start": 12,
+        "end": 16
+      },
+      {
+        "kind": "amount",
+        "value": "₹९००",
+        "start": 25,
+        "end": 29
+      }
+    ],
+    "status": "success",
+    "warnings": []
+  }
+]

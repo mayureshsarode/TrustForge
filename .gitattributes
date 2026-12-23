@@ -1,0 +1,3 @@
+# Ubuntu needs LF line endings in shell scripts; Windows needs CRLF in .bat files
+*.sh text eol=lf
+*.bat text eol=crlf

@@ -1,0 +1,43 @@
+Datasets/
+DeepFakeModels/
+backend/layer2/module2/__pycache__/
+backend/layer2/module2/uploads/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Layer 1 runtime artifacts
+*.db
+backend/layer1/scripts/demo_keys/
+.env
+
+# macOS / Windows
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Certificates / secrets
+*.pem
+
+# CSV files (large datasets live on Google Drive)
+*.csv
+# Exceptions — keep these in version control:
+!backend/layer3/data/*.csv
+!backend/layer2/module1/data/eval/*.csv
+
+# Model weights and large binaries (module1)
+backend/layer2/module1/models/finbert_baseline/
+*.safetensors
+*.bin
+
+# Local settings and keys
+.env
+.env.*
+!.env.example
+*.local
+*.key
+node_modules/
+dist/
