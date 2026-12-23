@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from layer3.central_brain import CentralBrain
 from layer3.evidence_status import (
     LINK_QR, MEDIA, TEXT, Channel, gate_verdict, qr_model_input, read_response,
-    redact_for_storage, require_score, safe_actions, text_score_without_url,
+    redact_for_storage, require_score, safe_actions, text_score_without_url, unconfirmed_media,
 )
 from layer2.shared.url_intelligence import extract_urls_from_text, get_effective_domain
 from layer3.scam_guide import guidance, scam_summary
@@ -232,6 +232,8 @@ async def orchestrate_endpoint(
                 media_channel.failure = "Video analysis did not complete."
             elif media_data.get("audio_error"):
                 media_channel.failure = "Voice analysis did not complete."
+            elif media_data.get("has_video") is False:
+                media_channel.note = "We could not confirm who is speaking in this recording."
             for key in ("video_fake_score", "audio_fake_score"):
                 require_score(media_channel, key)
 
@@ -341,7 +343,7 @@ async def orchestrate_endpoint(
         if is_auth == 1 and result["classification"] == "Safe":
             result["scam_analysis"]["types"] = []
         result["guidance"] = guidance(
-            result["classification"], result["scam_analysis"]["types"],
+            unconfirmed_media(result, text_channel, media_data) or result["classification"], result["scam_analysis"]["types"],
             has_link=link_qr_data is None or bool(link_qr_data.get("url_analyses")),
         )
         
@@ -403,7 +405,9 @@ async def orchestrate_endpoint(
             }
         else:
             result["features_used"] = {
-                "video_score": media_channel.score('video_fake_score'),
+                # None = "Not checked": the video model did not run, or there is no video
+                "video_score": None if media_data.get("video_error") or media_data.get("has_video") is False
+                else media_channel.score('video_fake_score'),
                 "audio_score": media_channel.score('audio_fake_score'),
                 "text_score": text_result,
                 "url_risk_score": url_risk_score,

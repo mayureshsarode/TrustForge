@@ -417,3 +417,39 @@ def test_link_advice_is_left_out_when_there_is_no_link():
     link_advice = ACTIONS["no_link"]["en"]
     assert link_advice in guidance("Malicious", types)["en"]["actions"]
     assert link_advice not in guidance("Malicious", types, has_link=False)["en"]["actions"]
+
+
+# ---------------------------------------------------------------- recordings with harmless words
+
+VIDEO = {"video_fake_score": 0.0, "audio_fake_score": 0.1, "video_error": "model not loaded", "has_video": True,
+         "extracted_ocr_text": "Hello everyone, welcome to our channel."}
+AUDIO = {**VIDEO, "video_error": None, "has_video": False}
+CLIP, CALL = ("a.mp4", b"x", "video/mp4"), ("a.mp3", b"x", "audio/mpeg")
+
+
+@pytest.mark.parametrize("upload,media,phrase", [(CLIP, VIDEO, "whether this video is real"), (CALL, AUDIO, "who is speaking")])
+def test_harmless_words_ask_the_user_to_confirm(scan, upload, media, phrase):
+    result = scan(upload=upload, media=(200, media))
+    assert_inconclusive(result)
+    headline = result["guidance"]["en"]["headline"]
+    assert headline.startswith("No scam words found.") and phrase in headline
+    assert result["features_used"]["video_score"] is None
+
+
+@pytest.mark.parametrize("media,text", [
+    ({**VIDEO, "extracted_ocr_text": ""}, None),
+    ({**VIDEO, "speech_unread": True}, None),
+    (VIDEO, (503, {})),
+    (VIDEO, (200, {"final_text_score": 0.03, "analysis_status": "degraded", "degraded_reason": "unsupported_language"})),
+])
+def test_unread_words_never_claim_no_scam_words(scan, media, text):
+    result = scan(upload=CLIP, media=(200, media), text_reply=text)
+    assert_inconclusive(result)
+    assert "No scam words" not in result["guidance"]["en"]["headline"]
+
+
+def test_scam_words_in_a_video_are_still_flagged(scan):
+    reply = {"final_text_score": 0.92, "scam_analysis": {"types": [{"id": "credential_theft", "score": 0.92}]}}
+    result = scan(upload=CLIP, media=(200, VIDEO), text_reply=(200, reply))
+    assert result["classification"] == "Malicious"
+    assert "No scam words" not in result["guidance"]["en"]["headline"]

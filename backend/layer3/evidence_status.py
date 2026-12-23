@@ -140,6 +140,22 @@ def gate_verdict(result: dict, channels: list[Channel], link_qr: Optional[dict],
     return result
 
 
+def unconfirmed_media(result: dict, text: Channel, media: dict) -> Optional[str]:
+    """
+    Which headline fits a recording whose words were read and show no scam signs, but whose
+    speaker or picture could not be confirmed. None when the words were not properly read.
+    """
+    if result.get("classification") != INCONCLUSIVE or (result.get("scam_analysis") or {}).get("types"):
+        return None
+    if not (media.get("extracted_ocr_text") or "").strip() or not text.requested or text.failure or text.note:
+        return None
+    if media.get("speech_unread"):
+        return None  # there is sound, but no speech came out of it: silence, music or a failed reading
+    if media.get("has_video") is False:
+        return "UnconfirmedAudio"
+    return "UnconfirmedVideo" if media.get("video_error") else None
+
+
 LINK_QR = "Link and QR analysis"
 TEXT = "Text analysis"
 MEDIA = "Video and audio analysis"

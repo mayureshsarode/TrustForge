@@ -44,6 +44,7 @@ def analyze_media_endpoint(file: UploadFile = File(...)):
         vision_score = 0.0
         audio_score = 0.0
         extracted_text = ""
+        audio_transcript = ""
         vid_results = {}
         aud_results = {}
         
@@ -70,16 +71,16 @@ def analyze_media_endpoint(file: UploadFile = File(...)):
             # Transcribe the audio
             audio_transcript = audio_processor.transcribe(audio_path)
             if audio_transcript:
-                if extracted_text:
-                    extracted_text = "[AUDIO TRANSCRIPT]:\n" + audio_transcript + "\n\n[OCR DATA]:\n" + extracted_text
-                else:
-                    extracted_text = "[AUDIO TRANSCRIPT]:\n" + audio_transcript
+                # No labels here: they were read as part of the message and broke language detection
+                extracted_text = "\n\n".join(t for t in (audio_transcript, extracted_text) if t)
 
         return {
             "status": "success",
             "video_fake_score": vision_score,
             "audio_fake_score": audio_score,
             "extracted_ocr_text": extracted_text,
+            "speech_unread": bool(media_paths.get("has_audio")) and not audio_transcript,
+            "has_video": bool(media_paths.get("has_video")),
             "video_error": vid_results.get("error"),
             "audio_error": aud_results.get("error"),
             "raw_results": vid_results.get("raw_results")

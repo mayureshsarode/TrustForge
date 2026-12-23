@@ -313,7 +313,19 @@ def test_plain_english_never_touches_a_model():
         assert asyncio.run(interpreter.interpret(text)).language.status == "bypassed", text
 
 
-@pytest.mark.parametrize("text", ["refund milega", "QR scan mat karo", "scan karke refund lo", "paise wapas milenge", "scan nako karu"])
+@pytest.mark.parametrize("text", [
+    "When you call someone who is thousands of miles away, you're using a satellite.",
+    "Unrealistic investment promises are a common sign of financial fraud.",
+])
+def test_ordinary_spoken_english_is_recognised(text):
+    assert EnglishFirstIdentifier().identify(text).languages == ["en"]
+
+
+@pytest.mark.parametrize("text", [
+    "refund milega", "QR scan mat karo", "scan karke refund lo", "paise wapas milenge", "scan nako karu",
+    "Please share your OTP with the bank agent and jaldi batao", "Send your PIN and OTP from this number fatafat varna khata band",
+    "Kona la hi tumsa oti pi kima yupi hai pin sangu naka",
+])
 def test_romanized_text_is_not_mistaken_for_english(text):
     assert EnglishFirstIdentifier().identify(text).languages == ["und"]
 

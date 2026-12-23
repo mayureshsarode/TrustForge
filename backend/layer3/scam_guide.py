@@ -134,6 +134,17 @@ _VERDICTS = {
     "Malicious": {"en": "This looks dangerous. Do not act on it.", "hi": "यह खतरनाक लगता है। इस पर कोई कार्रवाई न करें।", "mr": "हे धोकादायक वाटते. यावर कोणतीही कृती करू नका."},
 }
 _VERDICTS["Suspicious"] = _VERDICTS["Malicious"]
+# Words were read and look harmless, but the video or speaker could not be confirmed (still "Inconclusive")
+_VERDICTS["UnconfirmedVideo"] = {
+    "en": "No scam words found. We could not check whether this video is real. Confirm with the person before you act.",
+    "hi": "धोखाधड़ी वाले कोई शब्द नहीं मिले। हम यह नहीं जाँच सके कि यह वीडियो असली है या नहीं। कुछ भी करने से पहले उस व्यक्ति से पुष्टि करें।",
+    "mr": "फसवणुकीचे कोणतेही शब्द आढळले नाहीत. हा व्हिडिओ खरा आहे की नाही हे आम्ही तपासू शकलो नाही. काहीही करण्याआधी त्या व्यक्तीकडून खात्री करा.",
+}
+_VERDICTS["UnconfirmedAudio"] = {
+    "en": "No scam words found. We could not confirm who is speaking. Confirm with the person before you act.",
+    "hi": "धोखाधड़ी वाले कोई शब्द नहीं मिले। हम यह पुष्टि नहीं कर सके कि कौन बोल रहा है। कुछ भी करने से पहले उस व्यक्ति से पुष्टि करें।",
+    "mr": "फसवणुकीचे कोणतेही शब्द आढळले नाहीत. कोण बोलत आहे याची आम्ही खात्री करू शकलो नाही. काहीही करण्याआधी त्या व्यक्तीकडून खात्री करा.",
+}
 
 
 def scam_summary(text_data: Optional[dict], link_qr: Optional[dict]) -> dict[str, Any]:

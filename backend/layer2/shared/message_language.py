@@ -90,6 +90,11 @@ _ENGLISH_WORDS = frozenset(
     "something anything everything someone anyone much many long little big small thing things people person friend "
     "son daughter mother father mum mom dad brother sister hospital accident emergency lost broken".split()
 )
+# Grammar words that are not also Hindi or Marathi words in English letters (so no "the", "to", "is", "me", "do")
+_ENGLISH_GRAMMAR = frozenset(
+    "of and with your you they their there this that these those which what when where who are was were been have has "
+    "had will would should could can cannot from about because before after an for by as it its at on or if not".split()
+)
 _WORD = re.compile(r"[A-Za-z]+")
 
 
@@ -100,6 +105,11 @@ def _is_plain_english(prose: str) -> bool:
     words = _WORD.findall(prose)
     if not words or any(w.lower() in _REGIONAL_WORDS for w in words):
         return False
+    # A full sentence held together by English grammar is English, whatever its topic
+    grammar = [w.lower() for w in words if w.lower() in _ENGLISH_GRAMMAR]
+    everyday = [w for w in words if w.lower() in _ENGLISH_WORDS]
+    if len(words) >= 6 and len(set(grammar)) >= 2 and len(everyday) >= 0.4 * len(words):
+        return True
     known = [w for w in words if w.lower() in _ENGLISH_WORDS]
     unknown = [w for w in words if w.lower() not in _ENGLISH_WORDS]
     names = [w for w in unknown if w[0].isupper() and w[1:].islower()]
